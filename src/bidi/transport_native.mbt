@@ -95,7 +95,7 @@ pub async fn Transport::recv(
         Ok(conn) =>
           try {
             let msg = conn.recv()
-            let text = msg.read_all().text()
+            let text = msg.text.read_all()
             Ok(text)
           } catch {
             err => Err(NetworkError(message=err.to_string()))

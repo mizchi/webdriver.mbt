@@ -4,7 +4,7 @@
 ///|
 /// BiDi request message
 pub struct BidiRequest {
-  id : Int
+  id : Int32
   method_name : String
   params : Json?
 }
@@ -12,7 +12,7 @@ pub struct BidiRequest {
 ///|
 /// BiDi response message
 pub struct BidiResponse {
-  id : Int
+  id : Int32
   result : Json?
   error : BidiError?
 }
@@ -86,10 +86,11 @@ pub struct NodeReference {
 
 ///|
 /// Result ownership for script.evaluate / callFunction
+#derive(Eq)
 pub enum ResultOwnership {
   NoneOwnership
   Root
-} derive(Eq)
+}
 
 ///|
 pub fn ResultOwnership::to_string(self : ResultOwnership) -> String {
@@ -112,15 +113,15 @@ pub fn ResultOwnership::root() -> ResultOwnership {
 ///|
 /// Serialization options for script results
 pub struct SerializationOptions {
-  max_depth : Int?
-  max_object_depth : Int?
+  max_depth : Int32?
+  max_object_depth : Int32?
   include_shadow_tree : String?
 }
 
 ///|
 pub fn SerializationOptions::new(
-  max_depth? : Int,
-  max_object_depth? : Int,
+  max_depth? : Int32,
+  max_object_depth? : Int32,
   include_shadow_tree? : String,
 ) -> SerializationOptions {
   { max_depth, max_object_depth, include_shadow_tree, }
@@ -146,10 +147,11 @@ pub fn SerializationOptions::to_json(self : SerializationOptions) -> Json {
 
 ///|
 /// Match type for innerText locator
+#derive(Eq)
 pub enum InnerTextMatchType {
   Full
   Partial
-} derive(Eq)
+}
 
 ///|
 pub fn InnerTextMatchType::to_string(self : InnerTextMatchType) -> String {
@@ -208,8 +210,8 @@ pub fn Locator::xpath(expr : String) -> Locator {
 ///|
 pub fn Locator::inner_text(
   text : String,
-  match_type? : InnerTextMatchType = Partial,
-  ignore_case? : Bool = false,
+  match_type~ : InnerTextMatchType = Partial,
+  ignore_case~ : Bool = false,
 ) -> Locator {
   InnerText({ text, match_type, ignore_case, })
 }
@@ -218,7 +220,7 @@ pub fn Locator::inner_text(
 pub fn Locator::accessibility(
   role : String,
   name? : String,
-  exact? : Bool = false,
+  exact~ : Bool = false,
 ) -> Locator {
   Accessibility({ role, name, exact: Some(exact), })
 }
@@ -272,11 +274,12 @@ pub fn Locator::to_json(self : Locator) -> Json {
 
 ///|
 /// Pointer device type
+#derive(Eq)
 pub enum PointerType {
   Mouse
   Pen
   Touch
-} derive(Eq)
+}
 
 ///|
 pub fn PointerType::to_string(self : PointerType) -> String {
@@ -352,22 +355,22 @@ pub fn ActionOrigin::element_shared_id(shared_id : String) -> ActionOrigin {
 ///|
 /// Input action item
 pub enum InputAction {
-  Pause(duration~ : Int?)
+  Pause(duration~ : Int32?)
   PointerMove(
     x~ : Double,
     y~ : Double,
     origin~ : ActionOrigin,
-    duration~ : Int?
+    duration~ : Int32?,
   )
-  PointerDown(button~ : Int)
-  PointerUp(button~ : Int)
+  PointerDown(button~ : Int32)
+  PointerUp(button~ : Int32)
   PointerCancel
   KeyDown(value~ : String)
   KeyUp(value~ : String)
 }
 
 ///|
-pub fn InputAction::pause(duration? : Int) -> InputAction {
+pub fn InputAction::pause(duration? : Int32) -> InputAction {
   Pause(duration~)
 }
 
@@ -375,19 +378,19 @@ pub fn InputAction::pause(duration? : Int) -> InputAction {
 pub fn InputAction::pointer_move(
   x : Double,
   y : Double,
-  origin? : ActionOrigin = Viewport,
-  duration? : Int? = None,
+  origin~ : ActionOrigin = Viewport,
+  duration~ : Int32? = None,
 ) -> InputAction {
   PointerMove(x~, y~, origin~, duration~)
 }
 
 ///|
-pub fn InputAction::pointer_down(button : Int) -> InputAction {
+pub fn InputAction::pointer_down(button : Int32) -> InputAction {
   PointerDown(button~)
 }
 
 ///|
-pub fn InputAction::pointer_up(button : Int) -> InputAction {
+pub fn InputAction::pointer_up(button : Int32) -> InputAction {
   PointerUp(button~)
 }
 
@@ -450,11 +453,12 @@ pub fn InputAction::to_json(self : InputAction) -> Json {
 
 ///|
 /// Input source type
+#derive(Eq)
 pub enum InputSourceType {
   Pointer
   Key
   NoneSource
-} derive(Eq)
+}
 
 ///|
 pub fn InputSourceType::to_string(self : InputSourceType) -> String {

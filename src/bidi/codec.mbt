@@ -44,7 +44,7 @@ fn parse_request_map(map : Map[String, Json]) -> Result[BidiRequest, String] {
 
 ///|
 /// Serialize a WebDriver BiDi success response envelope.
-pub fn success_response_to_json(id : Int, result : Json?) -> String {
+pub fn success_response_to_json(id : Int32, result : Json?) -> String {
   let obj : Map[String, Json] = Map([])
   obj["id"] = Json::number(id.to_double())
   obj["type"] = Json::string("success")
@@ -58,7 +58,7 @@ pub fn success_response_to_json(id : Int, result : Json?) -> String {
 ///|
 /// Serialize a WebDriver BiDi error response envelope.
 pub fn error_response_to_json(
-  id : Int,
+  id : Int32,
   code : String,
   message : String,
 ) -> String {
@@ -68,7 +68,7 @@ pub fn error_response_to_json(
 ///|
 /// Serialize a WebDriver BiDi error response envelope with stacktrace.
 pub fn error_response_to_json_with_stacktrace(
-  id : Int,
+  id : Int32,
   code : String,
   message : String,
   stacktrace : String,

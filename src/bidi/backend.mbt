@@ -1,26 +1,28 @@
 ///|
 /// Backend contract error
+#derive(Eq)
 pub enum BackendError {
   InvalidArgument(message~ : String)
   NotFound(message~ : String)
-} derive(Eq)
+}
 
 ///|
 /// Backend capability flags
+#derive(Eq)
 pub struct BackendCapabilities {
   navigation : Bool
   evaluate : Bool
   element_lookup : Bool
   input_actions : Bool
   screenshot : Bool
-} derive(Eq)
+}
 
 ///|
 /// Backend contract for protocol behavior
 pub struct Backend {
   navigate : (String, String, String) -> Result[NavigationResult, BackendError]
   evaluate : (String, String, Bool) -> Result[Json, BackendError]
-  locate_nodes : (String, Json, Int?) -> Result[
+  locate_nodes : (String, Json, Int32?) -> Result[
     Array[NodeReference],
     BackendError,
   ]
@@ -35,7 +37,7 @@ pub struct Backend {
 pub fn Backend::new(
   navigate : (String, String, String) -> Result[NavigationResult, BackendError],
   evaluate : (String, String, Bool) -> Result[Json, BackendError],
-  locate_nodes : (String, Json, Int?) -> Result[
+  locate_nodes : (String, Json, Int32?) -> Result[
     Array[NodeReference],
     BackendError,
   ],
@@ -58,7 +60,7 @@ pub fn Backend::new(
 ///|
 /// In-memory backend state
 pub struct InMemoryBackendState {
-  mut next_navigation_id : Int
+  mut next_navigation_id : Int32
   contexts : Map[String, String]
   action_log : Array[String]
 }
@@ -141,7 +143,7 @@ pub fn InMemoryBackend::to_backend(self : InMemoryBackend) -> Backend {
   let locate_nodes = fn(
     context_id : String,
     locator : Json,
-    max_node_count : Int?,
+    max_node_count : Int32?,
   ) -> Result[Array[NodeReference], BackendError] {
     if !self.state.val.contexts.contains(context_id) {
       return Err(NotFound(message="context not found: " + context_id))
@@ -239,7 +241,7 @@ pub fn InMemoryBackend::get_context_url(
 
 ///|
 /// Snapshot helper for in-memory action history size
-pub fn InMemoryBackend::action_log_length(self : InMemoryBackend) -> Int {
+pub fn InMemoryBackend::action_log_length(self : InMemoryBackend) -> Int32 {
   self.state.val.action_log.length()
 }
 

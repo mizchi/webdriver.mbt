@@ -28,7 +28,7 @@ pub fn CustomTransport::new(
 /// Chrome BiDi pipe transport state
 pub struct ChromePipeState {
   headless : Bool
-  proc_id : Ref[Int?]
+  proc_id : Ref[Int32?]
   closed : Ref[Bool]
 }
 

@@ -3,8 +3,7 @@ name = "mizchi/webdriver"
 version = "0.2.7"
 
 import {
-  "moonbitlang/async@0.22.4",
-  "moonbitlang/x@0.5.5",
+  "moonbitlang/x@0.5.9",
 }
 
 readme = "README.mbt.md"
