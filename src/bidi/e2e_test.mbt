@@ -2,7 +2,7 @@
 /// BiDi E2E tests (JS WebSocket)
 
 ///|
-extern "js" fn ws_server_start(port : Int) -> @js_async.Promise[Int] =
+extern "js" fn ws_server_start(port : Int32) -> @js_async.Promise[Int32] =
   #| async (port) => {
   #|   const http = require('http');
   #|   const crypto = require('crypto');

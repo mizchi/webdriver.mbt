@@ -5,10 +5,10 @@
 /// BiDi client state
 pub struct BidiClient {
   transport : Transport
-  mut next_id : Int
+  mut next_id : Int32
   mut connected : Bool
   mut has_subscription_filter : Bool
-  pending : Map[Int, BidiResponse]
+  pending : Map[Int32, BidiResponse]
   event_handlers : Array[(BidiEvent) -> Unit]
   global_subscriptions : Map[String, Bool]
   context_subscriptions : Map[String, Map[String, Bool]]
@@ -197,7 +197,7 @@ pub fn BidiClient::close(self : BidiClient) -> Result[Unit, ClientError] {
 pub async fn BidiClient::send(
   self : BidiClient,
   method_name : String,
-  params? : Json? = None,
+  params~ : Json? = None,
 ) -> Result[Json, ClientError] {
   match self.connect() {
     Ok(_) => ()
@@ -231,7 +231,7 @@ pub async fn BidiClient::dispatch(
   self : BidiClient,
   domain : String,
   command : String,
-  params? : Json? = None,
+  params~ : Json? = None,
 ) -> Result[Json, ClientError] {
   if !is_supported_domain_command(domain, command) {
     return Err(unknown_command_error(domain, command))
@@ -262,7 +262,7 @@ pub async fn BidiClient::session_status(
 /// Session: new
 pub async fn BidiClient::session_new(
   self : BidiClient,
-  capabilities? : Json? = None,
+  capabilities~ : Json? = None,
 ) -> Result[SessionInfo, ClientError] {
   match capabilities {
     Some(caps) =>
@@ -542,7 +542,7 @@ pub async fn BidiClient::browsing_context_close(
 pub async fn BidiClient::browsing_context_get_tree(
   self : BidiClient,
   root? : String,
-  max_depth? : Int,
+  max_depth? : Int32,
 ) -> Result[Json, ClientError] {
   let params : Map[String, Json] = Map([])
   let mut has_params = false
@@ -583,7 +583,7 @@ pub async fn BidiClient::browsing_context_navigate(
   self : BidiClient,
   context_id : String,
   url : String,
-  wait? : String = "complete",
+  wait~ : String = "complete",
 ) -> Result[NavigationResult, ClientError] {
   match validate_non_empty_string(context_id, "context") {
     Ok(_) => ()
@@ -627,7 +627,7 @@ pub async fn BidiClient::browsing_context_capture_screenshot(
   context_id : String,
   origin? : String,
   format? : String,
-  quality? : Int,
+  quality? : Int32,
   clip? : Json,
 ) -> Result[String, ClientError] {
   match validate_non_empty_string(context_id, "context") {
@@ -694,7 +694,7 @@ pub async fn BidiClient::browsing_context_locate_nodes(
   self : BidiClient,
   context_id : String,
   locator : Json,
-  max_node_count? : Int,
+  max_node_count? : Int32,
   serialization_options? : SerializationOptions,
 ) -> Result[Json, ClientError] {
   self.locate_nodes_impl(
@@ -708,7 +708,7 @@ pub async fn BidiClient::browsing_context_locate_nodes_typed(
   self : BidiClient,
   context_id : String,
   locator : Locator,
-  max_node_count? : Int,
+  max_node_count? : Int32,
   serialization_options? : SerializationOptions,
 ) -> Result[Json, ClientError] {
   self.locate_nodes_impl(
@@ -725,7 +725,7 @@ pub async fn BidiClient::browsing_context_locate_nodes_typed_refs(
   self : BidiClient,
   context_id : String,
   locator : Locator,
-  max_node_count? : Int,
+  max_node_count? : Int32,
   serialization_options? : SerializationOptions,
 ) -> Result[Array[NodeReference], ClientError] {
   let result = self.locate_nodes_impl(
@@ -745,7 +745,7 @@ async fn BidiClient::locate_nodes_impl(
   self : BidiClient,
   context_id : String,
   locator : Json,
-  max_node_count : Int?,
+  max_node_count : Int32?,
   serialization_options : SerializationOptions?,
 ) -> Result[Json, ClientError] {
   match validate_non_empty_string(context_id, "context") {
@@ -813,7 +813,7 @@ pub async fn BidiClient::script_evaluate(
   self : BidiClient,
   expression : String,
   context_id : String,
-  await_promise? : Bool = true,
+  await_promise~ : Bool = true,
   result_ownership? : ResultOwnership,
   serialization_options? : SerializationOptions,
   user_activation? : Bool,
@@ -856,8 +856,8 @@ pub async fn BidiClient::script_call_function(
   self : BidiClient,
   function_declaration : String,
   context_id : String,
-  arguments? : Array[Json] = [],
-  await_promise? : Bool = true,
+  arguments~ : Array[Json] = [],
+  await_promise~ : Bool = true,
   result_ownership? : ResultOwnership,
   serialization_options? : SerializationOptions,
   user_activation? : Bool,
@@ -875,8 +875,8 @@ pub async fn BidiClient::script_call_function_typed(
   self : BidiClient,
   function_declaration : String,
   context_id : String,
-  arguments? : Array[RemoteValue] = [],
-  await_promise? : Bool = true,
+  arguments~ : Array[RemoteValue] = [],
+  await_promise~ : Bool = true,
   result_ownership? : ResultOwnership,
   serialization_options? : SerializationOptions,
   user_activation? : Bool,
@@ -950,7 +950,7 @@ async fn BidiClient::call_function_impl(
 pub async fn BidiClient::script_add_preload_script(
   self : BidiClient,
   function_declaration : String,
-  arguments? : Array[RemoteValue] = [],
+  arguments~ : Array[RemoteValue] = [],
   contexts? : Array[String],
   user_contexts? : Array[String],
   sandbox? : String,
@@ -1258,7 +1258,7 @@ pub async fn BidiClient::network_add_data_collector_typed(
 /// Wait for response with matching id
 async fn BidiClient::wait_response(
   self : BidiClient,
-  id : Int,
+  id : Int32,
 ) -> Result[BidiResponse, ClientError] {
   match self.pending.get(id) {
     Some(resp) => {

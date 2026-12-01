@@ -8,14 +8,14 @@
 
 ///|
 /// Launch Chrome with BiDi pipe and return a connected transport.
-pub fn Transport::chrome_bidi_pipe(headless? : Bool = true) -> Transport {
+pub fn Transport::chrome_bidi_pipe(headless~ : Bool = true) -> Transport {
   ChromePipe(ChromePipeState::new(headless))
 }
 
 ///|
 async fn ensure_chrome_pipe_connected(
   state : ChromePipeState,
-) -> Result[Int, TransportError] {
+) -> Result[Int32, TransportError] {
   if state.closed.val {
     return Err(Closed)
   }
@@ -42,7 +42,7 @@ async fn ensure_chrome_pipe_connected(
 ///|
 extern "js" fn ffi_launch_chrome_pipe(
   headless : Bool,
-) -> @js_async.Promise[Int] =
+) -> @js_async.Promise[Int32] =
   #| async (headless) => {
   #|   const { spawn } = await import('node:child_process');
   #|   const { existsSync } = await import('node:fs');
@@ -124,7 +124,7 @@ extern "js" fn ffi_launch_chrome_pipe(
   #| }
 
 ///|
-extern "js" fn ffi_chrome_pipe_send(id : Int, message : String) -> Unit =
+extern "js" fn ffi_chrome_pipe_send(id : Int32, message : String) -> Unit =
   #| (id, message) => {
   #|   const entry = globalThis.__chrome_pipes?.procs.get(id);
   #|   if (!entry) throw new Error('Chrome pipe not found');
@@ -132,7 +132,7 @@ extern "js" fn ffi_chrome_pipe_send(id : Int, message : String) -> Unit =
   #| }
 
 ///|
-extern "js" fn ffi_chrome_pipe_recv(id : Int) -> @js_async.Promise[String?] =
+extern "js" fn ffi_chrome_pipe_recv(id : Int32) -> @js_async.Promise[String?] =
   #| (id) => {
   #|   const entry = globalThis.__chrome_pipes?.procs.get(id);
   #|   if (!entry) throw new Error('Chrome pipe not found');
@@ -141,7 +141,7 @@ extern "js" fn ffi_chrome_pipe_recv(id : Int) -> @js_async.Promise[String?] =
   #| }
 
 ///|
-extern "js" fn ffi_chrome_pipe_close(id : Int) -> Unit =
+extern "js" fn ffi_chrome_pipe_close(id : Int32) -> Unit =
   #| (id) => {
   #|   const entry = globalThis.__chrome_pipes?.procs.get(id);
   #|   if (!entry) return;

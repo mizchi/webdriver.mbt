@@ -5,7 +5,7 @@
 /// JS WebSocket state
 pub struct JsWebSocketState {
   url : String
-  socket_id : Ref[Int?]
+  socket_id : Ref[Int32?]
   closed : Ref[Bool]
 }
 
@@ -17,7 +17,7 @@ fn JsWebSocketState::new(url : String) -> JsWebSocketState {
 
 ///|
 ///\n/// Open WebSocket and return id
-extern "js" fn ws_open(url : String) -> @js_async.Promise[Int] =
+extern "js" fn ws_open(url : String) -> @js_async.Promise[Int32] =
   #| (url) => {
   #|   const g = globalThis;
   #|   if (!g.__mbt_ws) {
@@ -58,7 +58,7 @@ extern "js" fn ws_open(url : String) -> @js_async.Promise[Int] =
 
 ///|
 /// Send WebSocket message
-extern "js" fn ws_send(id : Int, message : String) =
+extern "js" fn ws_send(id : Int32, message : String) =
   #| (id, message) => {
   #|   const g = globalThis;
   #|   const entry = g.__mbt_ws && g.__mbt_ws.sockets.get(id);
@@ -69,7 +69,7 @@ extern "js" fn ws_send(id : Int, message : String) =
 
 ///|
 /// Poll next message (resolves with null on close)
-extern "js" fn ws_poll(id : Int) -> @js_async.Promise[String?] =
+extern "js" fn ws_poll(id : Int32) -> @js_async.Promise[String?] =
   #| (id) => {
   #|   const g = globalThis;
   #|   const entry = g.__mbt_ws && g.__mbt_ws.sockets.get(id);
@@ -83,7 +83,7 @@ extern "js" fn ws_poll(id : Int) -> @js_async.Promise[String?] =
 
 ///|
 /// Close WebSocket
-extern "js" fn ws_close(id : Int) =
+extern "js" fn ws_close(id : Int32) =
   #| (id) => {
   #|   const g = globalThis;
   #|   const entry = g.__mbt_ws && g.__mbt_ws.sockets.get(id);
@@ -103,7 +103,7 @@ pub fn Transport::websocket(url : String) -> Transport {
 /// Ensure JS WebSocket is connected and return socket id
 async fn ensure_js_connected(
   state : JsWebSocketState,
-) -> Result[Int, TransportError] {
+) -> Result[Int32, TransportError] {
   if state.closed.val {
     return Err(Closed)
   }

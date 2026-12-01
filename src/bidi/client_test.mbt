@@ -38,7 +38,7 @@ fn test_get_string_field(json : Json, key : String) -> String? {
 }
 
 ///|
-fn test_get_int_field(json : Json, key : String) -> Int? {
+fn test_get_int_field(json : Json, key : String) -> Int32? {
   match json {
     Object(map) =>
       match map.get(key) {
@@ -339,7 +339,7 @@ async test "log.entryAdded hook supports level filter" {
   }
   let transport = make_mock_transport(sent, recv_queue)
   let client = @bidi.BidiClient::new(transport)
-  let captured : Ref[Int] = { val: 0, }
+  let captured : Ref[Int32] = { val: 0, }
   client.on_log_entry_added(level="error", fn(_evt : @bidi.BidiEvent) {
     captured.val = captured.val + 1
   })
@@ -420,7 +420,7 @@ async test "browsingContext domain hook receives browsingContext event only" {
   }
   let transport = make_mock_transport(sent, recv_queue)
   let client = @bidi.BidiClient::new(transport)
-  let captured : Ref[Int] = { val: 0, }
+  let captured : Ref[Int32] = { val: 0, }
   client.on_browsing_context_event(fn(_evt : @bidi.BidiEvent) {
     captured.val = captured.val + 1
   })
@@ -440,7 +440,7 @@ async test "session.subscribe supports contexts and filters events per context" 
   }
   let transport = make_mock_transport(sent, recv_queue)
   let client = @bidi.BidiClient::new(transport)
-  let captured : Ref[Int] = { val: 0, }
+  let captured : Ref[Int32] = { val: 0, }
   client.on_event(fn(_evt : @bidi.BidiEvent) { captured.val = captured.val + 1 })
   let subscribe = client.session_subscribe(["browsingContext.load"], contexts=[
     "ctx-1",
@@ -471,7 +471,7 @@ async test "session.unsubscribe removes context subscription" {
   }
   let transport = make_mock_transport(sent, recv_queue)
   let client = @bidi.BidiClient::new(transport)
-  let captured : Ref[Int] = { val: 0, }
+  let captured : Ref[Int32] = { val: 0, }
   client.on_event(fn(_evt : @bidi.BidiEvent) { captured.val = captured.val + 1 })
   let _ = client.session_subscribe(["browsingContext.load"], contexts=["ctx-1"])
   let _ = client.session_unsubscribe(["browsingContext.load"], contexts=[
